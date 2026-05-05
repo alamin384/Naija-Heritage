@@ -1,0 +1,21 @@
+
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom'; 
+
+
+const NavLink = ({ to, children }) => {
+  const location = useLocation(); 
+  const isActive = location.pathname === to; 
+  return (
+    <Link
+      to={to}
+      className={`nav-link text-gray-600 hover:text-gray-900 transition-colors duration-300 ease-in-out ${
+        isActive ? 'text-primary border-b-2 border-primary' : ''
+      }`}
+    >
+      {children}
+    </Link>
+  );
+};
+
+export default NavLink;
