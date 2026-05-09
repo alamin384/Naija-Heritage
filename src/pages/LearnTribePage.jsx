@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import { useLocation,  useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const tribeLang = {
   igbo: "en-GB",
@@ -9,6 +10,7 @@ const tribeLang = {
 
 const LearnTribePage = () => {
   const { tribe } = useParams();
+  const { isAuthenticated } = useAuth();
   const { search } = useLocation();
   const params = new URLSearchParams(search);
   const level = params.get("level") || "beginner";
@@ -110,21 +112,22 @@ const LearnTribePage = () => {
   };
 
 
-  const [quizQuestions] = useState(() =>
-  lessons
-    .map((l) => ({
-      question: l.word || l.sentence || l.proverb,
-      answer: l.meaning || l.proverb || l.word,
-    }))
-    .slice(0, 5)
-);
+  const quizQuestions = useMemo(
+    () =>
+      lessons
+        .map((l) => ({
+          question: l.word || l.sentence || l.proverb,
+          answer: l.meaning || l.proverb || l.word,
+        }))
+        .slice(0, 5),
+    [lessons]
+  );
 
 
  
   const handleAdvancedClick = () => {
     const redirectPath = `/advanced/${tribe.toLowerCase()}`;
-    if (!localStorage.getItem("user")) {
-      // ✅ Send redirect as query param
+    if (!isAuthenticated) {
       navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`);
     } else {
       navigate(redirectPath);

@@ -1,22 +1,21 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const LogoutButton = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
+  const { logout } = useAuth()
 
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    navigate("/login");
-  };
+  const handleLogout = async () => {
+    await logout().catch(() => {})
+    navigate('/login')
+  }
 
   return (
-    <button
-      onClick={handleLogout}
-      className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-    >
-      Logout
+    <button type="button" onClick={() => handleLogout()} className="px-5 py-2 bg-nh-error text-white rounded-2xl font-bold hover:bg-red-700 transition">
+      Log out
     </button>
-  );
-};
+  )
+}
 
-export default LogoutButton;
+export default LogoutButton

@@ -446,10 +446,10 @@ const hausaData = {
     { ha: "Ina so in je wurin tarihi", en: "I want to go to a historical place" },
     { ha: "Ina kasuwa mafi kusa?", en: "Where is the nearest market?" },
     { ha: "Ina asibiti mafi kusa?", en: "Where is the nearest hospital?" },
-    { ha: "Ina so in kira motar" },
-]
-    },
+    { ha: "Ina so in kira motar", en: "I want to hire/call a car" },
   ]
+},
+]
 };
 
 export default hausaData;

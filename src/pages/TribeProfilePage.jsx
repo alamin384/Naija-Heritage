@@ -58,7 +58,7 @@ const TribeProfilePage = () => {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-yellow-50 to-white pb-20">
+    <div className="bg-nh-cream pb-20">
       
       <div className="w-full h-[22rem] overflow-hidden relative shadow-lg">
         <img
@@ -66,7 +66,7 @@ const TribeProfilePage = () => {
           alt={tribe.name}
           className="w-full h-full object-cover brightness-[.55]"
         />
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-black/50 to-transparent">
+        <div className="absolute inset-0 flex items-center justify-center bg-black/45">
           <h1 className="text-5xl md:text-6xl font-extrabold text-white drop-shadow-lg uppercase tracking-widest">
             {tribe.name}
           </h1>

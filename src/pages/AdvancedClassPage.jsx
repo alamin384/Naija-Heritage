@@ -1,83 +1,62 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import LogoutButton from "../pages/LogoutButton";
+import React, { useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import LogoutButton from './LogoutButton';
 
-import yorubaData from "../data/yorubaData";
-import hausaData from "../data/hausaData";
-import igboData from "../data/igboData";
+import yorubaData from '../data/yorubaData';
+import hausaData from '../data/hausaData';
+import igboData from '../data/igboData';
+
+import { useAuth } from '../context/AuthContext';
 
 const AdvancedClassPage = () => {
   const navigate = useNavigate();
   const { tribe } = useParams();
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")));
+  const { isAuthenticated, bootstrapping, user } = useAuth();
 
-  // ✅ Pick correct tribe data with safe fallback
+  useEffect(() => {
+    if (bootstrapping) return;
+    if (!isAuthenticated) {
+      navigate('/login');
+    }
+  }, [bootstrapping, isAuthenticated, navigate]);
+
   const tribeData =
     {
       yoruba: yorubaData,
       hausa: hausaData,
       igbo: igboData,
-    }[tribe?.toLowerCase()] || { tribe: "Unknown", sections: [] };
+    }[tribe?.toLowerCase()] || { tribe: 'Unknown', sections: [] };
 
-  // ✅ Debug logs inside component
-  useEffect(() => {
-    console.log("Loaded tribe:", tribe);
-    console.log("Tribe data:", tribeData);
-  }, [tribe, tribeData]);
-
-  // ✅ Listen to storage changes for user login
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const currentUser = JSON.parse(localStorage.getItem("user"));
-      setUser(currentUser);
-      if (!currentUser) navigate("/login");
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, [navigate]);
-
-  // ✅ Redirect if no user
-  useEffect(() => {
-    if (!user) navigate("/login");
-  }, [user, navigate]);
-
-  if (!user) return null;
+  if (bootstrapping || !isAuthenticated || !user) return null;
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-green-700">
-          Advanced Class - {tribeData.tribe}
-        </h1>
+    <div className="container mx-auto p-6 max-w-4xl pb-24">
+      <div className="flex justify-between flex-wrap gap-6 items-start mb-8">
+        <h1 className="text-3xl font-black text-nh-primary">Advanced vocab — {tribeData.tribe}</h1>
         <LogoutButton />
       </div>
 
-      <p className="text-gray-700 mb-6">
-        Welcome, {user.email}! Explore the advanced lessons below.
+      <p className="text-nh-muted mb-8">
+        Logged in as <span className="font-bold text-nh-text">{user.email}</span>. This screen keeps the richer static corpora intact.
       </p>
 
       {tribeData.sections.length === 0 ? (
-        <p className="text-red-600">No lessons available for this tribe.</p>
+        <p className="text-nh-error font-semibold">No lessons available for this tribe.</p>
       ) : (
         tribeData.sections.map((section, i) => (
-          <div key={i} className="mb-8">
-            <h2 className="text-2xl font-semibold text-green-600 mb-3">
-              {section.title}
-            </h2>
-            <ul className="space-y-2">
+          <div key={`${section.title}-${i}`} className="mb-10 rounded-3xl border border-nh-border bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-black text-nh-secondary mb-4">{section.title}</h2>
+            <ul className="divide-y divide-nh-border rounded-2xl border border-nh-border bg-nh-cream overflow-hidden">
               {section.items.map((item, j) => {
-                // ✅ Grab first non-English field dynamically
                 const nativeWord =
-                  Object.entries(item).find(([k]) => k !== "en")?.[1] || "";
-
+                  Object.entries(item).find(([k]) => k !== 'en')?.[1] || '';
                 return (
                   <li
-                    key={j}
-                    className="flex justify-between bg-gray-100 p-3 rounded-lg shadow-sm"
+                    key={`${nativeWord}-${j}`}
+                    className="flex flex-col sm:flex-row sm:justify-between gap-3 px-4 py-4 bg-white"
                   >
-                    <span className="font-bold">{nativeWord}</span>
-                    <span className="text-gray-700">{item.en}</span>
+                    <span className="font-bold text-nh-primary">{nativeWord}</span>
+                    <span className="text-sm text-nh-muted">{item.en}</span>
                   </li>
                 );
               })}

@@ -1,80 +1,90 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const slides = [
   {
-    image: '/images/hausa.jpg', 
-    title: 'Roots Discovery',
+    image: '/images/igbo12.png',
+    title: 'Rooted Identity. Living Culture.',
     description:
-      'A digital gateway to explore the rich history, vibrant traditions, and diverse cultures of Nigeria.',
-    buttonText: 'Start Your Journey',
-    buttonLink: '/explore',
+      'Explore Igbo, Yoruba, Hausa narratives with depth—then personalize your dashboard with onboarding that feels like dialogue.',
+    cta: 'Get Started',
+    to: '/register',
   },
   {
-    image: '/images/hausa.jpg',
-    title: 'Discover Cultures',
+    image: '/images/y1.png',
+    title: 'Practice that honors tone & respect',
     description:
-      'Dive into the stories and customs that make each tribe unique and vibrant.',
-    buttonText: 'Explore Tribes',
-    buttonLink: '/explore',
+      'Beginner staples first. Intermediate / advanced taps AI-assisted packs so learning stays fresh—not frozen in static drills.',
+    cta: 'Explore Tribes',
+    to: '/explore',
   },
   {
-    image: '/images/hausa.jpg',
-    title: 'Join the Community',
+    image: '/images/h.png',
+    title: 'A calm interface for diaspora journeys',
     description:
-      'Connect with others passionate about preserving and celebrating Nigeria\'s heritage.',
-    buttonText: 'Join Now',
-    buttonLink: '/explore',
+      'Streak tracking, quizzes, tribal culture hubs, curated guides—beautifully arranged without flashy gradients.',
+    cta: 'Open Dashboard',
+    to: '/dashboard',
   },
 ];
 
-const HeroCarousel = () => {
+export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 6000);
-
+    const timer = setInterval(() => setCurrent((p) => (p + 1) % slides.length), 6200);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
-      {slides.map((slide, index) => (
+    <div className="relative w-full min-h-[72vh] overflow-hidden bg-nh-primary">
+      {slides.map((slide, idx) => (
         <div
-          key={index}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            index === current ? 'opacity-100 z-20' : 'opacity-0 z-10'
+          key={slide.title}
+          className={`absolute inset-0 transition-opacity duration-[1100ms] ${
+            idx === current ? 'opacity-100 z-20' : 'opacity-0 z-10'
           }`}
         >
-          {/* Background Image */}
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${slide.image})` }}
           />
-          <div className="absolute inset-0 bg-black bg-opacity-40" />
-
-          {/* Text */}
-          {index === current && (
-            <div className="relative z-30 flex flex-col items-center justify-center text-center text-white px-6 h-full">
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 drop-shadow-lg">
+          <div className="absolute inset-0 bg-nh-primary/70" />
+          <div className="absolute inset-x-6 bottom-0 top-28 md:top-32 flex items-center justify-center px-6">
+            <div className="max-w-5xl mx-auto text-center space-y-6 text-white relative z-30">
+              <div className="inline-flex items-center rounded-full border border-white/20 bg-black/35 px-4 py-1 text-[11px] font-black uppercase tracking-[0.25em] text-white/80">
+                Diaspora-ready · Earth-tone UI
+              </div>
+              <h1 className="text-[32px] sm:text-[44px] md:text-[60px] font-black tracking-tighter leading-[1.02] drop-shadow-[0_2px_35px_rgb(28_25_23/0.35)]">
                 {slide.title}
               </h1>
-              <p className="text-lg md:text-2xl max-w-2xl mx-auto mb-10 text-gray-200 font-light">
+              <p className="text-base md:text-xl text-white/92 max-w-3xl mx-auto leading-relaxed">
                 {slide.description}
               </p>
-              <a
-                href={slide.buttonLink}
-                className="bg-yellow-500 hover:bg-yellow-600 text-black text-lg font-semibold px-6 py-3 rounded-lg transition-all duration-300 shadow-md"
-              >
-                {slide.buttonText}
-              </a>
+              <div className="flex flex-wrap justify-center gap-3 pt-3">
+                <Link
+                  to="/register"
+                  className="inline-flex px-8 py-3 rounded-2xl font-black bg-nh-accent hover:bg-nh-accent-light text-nh-text transition shadow-[0_10px_30px_rgb(92_61_46/0.35)] text-sm md:text-[15px]"
+                >
+                  Get Started
+                </Link>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       ))}
+
+      <div className="absolute inset-x-0 bottom-4 z-[40] flex justify-center gap-2">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Go to slide ${i + 1}`}
+            type="button"
+            onClick={() => setCurrent(i)}
+            className={`h-2.5 rounded-full transition-all ${i === current ? 'bg-nh-accent w-10' : 'bg-white/45 w-2.5'}`}
+          />
+        ))}
+      </div>
     </div>
   );
-};
-
-export default HeroCarousel;
+}
